@@ -9,7 +9,7 @@
       "category": "data",
       "keywords": ["mcp", "skill", "korea", "auction", "used-car"],
       "homepage": "https://github.com/nopgae/used-car-compare",
-      "source": { "source": "github", "repo": "nopgae/used-car-compare", "sha": "c78162395ecf35a8fc1c64e5bbbdee39ccf31dfe" },
+      "source": { "source": "github", "repo": "nopgae/used-car-compare", "sha": "22ef65a8aed63d9404b3da796207392ac28aab05" },
       "strict": false,
       "mcpServers": {
         "onbid-car-auction": { "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/server.ts"] }
