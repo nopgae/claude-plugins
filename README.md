@@ -3,7 +3,7 @@
 직접 만든 Claude Code 스킬과 MCP 서버를 플러그인 두 개로 묶은 마켓플레이스입니다. 설치하면 Claude가 온비드 차량 공매 시세와 스타벅스 주차 정보를 도구로 직접 찾아 답합니다.
 
 ```bash
-git clone https://github.com/nopgae/claude-plugins && claude plugin marketplace add ./claude-plugins
+claude plugin marketplace add nopgae/claude-plugins
 claude plugin install onbid-auction@nopgae-plugins        # 또는 starbucks-parking@nopgae-plugins
 ```
 
@@ -35,7 +35,7 @@ claude plugin marketplace remove nopgae-plugins   # 이 마켓플레이스의 �
 4. 설치된 복사본의 서버를 MCP 클라이언트로 직접 띄워 `estimate_price`(쏘나타 2019년식 12만km), `search_docs`, `find_parking`(공덕, 무료) 호출 → 결과가 옴.
 5. `claude plugin uninstall`과 `claude plugin marketplace remove`로 지움 → 목록과 설정에서 빠짐.
 
-위의 `git clone …` 설치는 2번처럼 로컬 폴더를 추가하는 방식입니다. 공식 문서에 있는 GitHub 저장소 직접 추가(`claude plugin marketplace add nopgae/claude-plugins`)와 Claude Code 안의 `/plugin` 메뉴는 이 저장소를 공개한 뒤 아직 해 보지 않았습니다.
+공개 뒤 같은 날 GitHub에서 바로 추가(`claude plugin marketplace add nopgae/claude-plugins`, 위 설치 줄)도 빈 폴더에서 같은 순서로 해 봤고, 설치 2개, 서버 2개 `connected`, 도구 7개, Skill 2개가 똑같이 나왔습니다. Claude Code 안의 `/plugin` 메뉴로 설치하는 방법은 해 보지 않았습니다.
 
 검사 스크립트 `node scripts/check.mjs`는 marketplace.json 규칙(kebab-case 이름, 중복, 커밋 sha 고정)과, 고정한 커밋에 MCP 서버 파일과 `skills/<이름>/SKILL.md`가 실제로 있는지(GitHub에서 받아 확인)를 보고, `claude`가 있으면 `claude plugin validate --strict`도 돌립니다. 키나 로그인은 필요 없습니다.
 
