@@ -1,0 +1,49 @@
+# nopgae-plugins
+
+직접 만든 Claude Code 스킬과 MCP 서버를 플러그인 두 개로 묶은 마켓플레이스입니다. 설치하면 Claude가 온비드 차량 공매 시세와 스타벅스 주차 정보를 도구로 직접 찾아 답합니다.
+
+```bash
+git clone https://github.com/nopgae/claude-plugins && claude plugin marketplace add ./claude-plugins
+claude plugin install onbid-auction@nopgae-plugins        # 또는 starbucks-parking@nopgae-plugins
+```
+
+## 들어 있는 것
+
+| 플러그인 | 하는 일 | 들어 있는 것 | 필요한 것 | 원본 |
+|---|---|---|---|---|
+| `onbid-auction` | 공공기관 차량 공매(온비드): 진행 중 공매 찾기, 예상 낙찰가와 그 검증 숫자, 몇 회차에 팔리나, 비슷한 차 낙찰 사례, 방법·한계를 저장소 문서에서 원문 인용 | Skill 1개, MCP 도구 6개 (`search_auctions` `estimate_price` `sale_timing` `similar_cars` `search_docs` `verify_quote`) | Node 24 이상, 인터넷(진행 중 공매 목록은 배포된 사이트의 JSON을 받아 옴) | [used-car-compare](https://github.com/nopgae/used-car-compare) · [도구 설명](https://github.com/nopgae/used-car-compare/blob/main/docs/MCP.md) |
+| `starbucks-parking` | 한국 스타벅스 매장의 주차 가능 여부·무료 시간·조건을 장소 이름으로 찾기 | Skill 1개, MCP 도구 1개 (`find_parking`) | [uv](https://docs.astral.sh/uv/) (처음 실행 때 Python 3.10 이상과 `mcp` 패키지를 받음) | [starbucks-parking-finder](https://github.com/nopgae/starbucks-parking-finder) |
+
+플러그인 파일은 원본 저장소에 그대로 있고, 이 저장소는 [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) 하나로 두 저장소의 **고정한 커밋**을 가리킵니다. 원본 저장소에 플러그인 전용 파일을 따로 두지 않았기 때문에(`strict: false`), Skill은 원본의 `skills/<이름>/SKILL.md`에서 자동으로 잡히고 MCP 서버 실행 명령은 marketplace.json 안에 적었습니다.
+
+설치 뒤 Skill은 `/onbid-auction:onbid-auction`, `/starbucks-parking:starbucks-parking`으로 보이고, 도구는 `mcp__plugin_onbid-auction_onbid-car-auction__estimate_price`처럼 플러그인 이름이 붙습니다. "쏘나타 2019년식 12만km 공매로 사면 얼마쯤?", "공덕 근처 무료 주차 되는 스타벅스"처럼 물으면 Claude가 Skill을 읽고 도구를 부릅니다.
+
+지우기:
+
+```bash
+claude plugin uninstall onbid-auction@nopgae-plugins
+claude plugin marketplace remove nopgae-plugins   # 이 마켓플레이스의 플러그인도 같이 지움
+```
+
+## 확인한 방법
+
+2026-12-21, macOS, Claude Code 2.1.353에서 한 번 해 본 것만 적었습니다.
+
+1. `claude plugin validate --strict .` 통과.
+2. 빈 폴더에서 `claude plugin marketplace add <이 저장소 폴더> --scope local` → `claude plugin install onbid-auction@nopgae-plugins --scope local`, `starbucks-parking@…`도 같은 방법 → 둘 다 설치·켜짐. `onbid-auction`은 설치할 때 Claude Code가 원본의 `package-lock.json`으로 의존성을 자동 설치함.
+3. 그 폴더에서 `claude -p`를 한 번 실행해 세션 시작 정보를 확인: MCP 서버 2개 `connected`, 도구 7개(위 표)와 Skill 2개가 목록에 있음.
+4. 설치된 복사본의 서버를 MCP 클라이언트로 직접 띄워 `estimate_price`(쏘나타 2019년식 12만km), `search_docs`, `find_parking`(공덕, 무료) 호출 → 결과가 옴.
+5. `claude plugin uninstall`과 `claude plugin marketplace remove`로 지움 → 목록과 설정에서 빠짐.
+
+위의 `git clone …` 설치는 2번처럼 로컬 폴더를 추가하는 방식입니다. 공식 문서에 있는 GitHub 저장소 직접 추가(`claude plugin marketplace add nopgae/claude-plugins`)와 Claude Code 안의 `/plugin` 메뉴는 이 저장소를 공개한 뒤 아직 해 보지 않았습니다.
+
+검사 스크립트 `node scripts/check.mjs`는 marketplace.json 규칙(kebab-case 이름, 중복, 커밋 sha 고정)과, 고정한 커밋에 MCP 서버 파일과 `skills/<이름>/SKILL.md`가 실제로 있는지(GitHub에서 받아 확인)를 보고, `claude`가 있으면 `claude plugin validate --strict`도 돌립니다. 키나 로그인은 필요 없습니다.
+
+## 한계
+
+- 커밋을 고정했기 때문에 원본 저장소가 바뀌어도 자동으로 따라가지 않습니다. 새 버전을 내려면 marketplace.json의 `sha`를 바꾸고 `node scripts/check.mjs`를 돌립니다. (`onbid-auction`의 낙찰가 데이터 자체는 배포된 사이트에서 받으므로 매일 바뀜. 검증 숫자와 문서는 고정한 커밋 기준.)
+- `onbid-auction`은 웹앱 저장소 전체를 받고 웹앱 의존성까지 설치해서 설치 크기가 큽니다(이번 확인에서 약 430MB, 대부분 `node_modules`). MCP 서버만 따로 패키지로 떼면 줄일 수 있습니다.
+- `starbucks-parking`의 매장 데이터는 2026-11-06 수집 기준이라 바뀌었을 수 있습니다. 공매 낙찰가는 관용 퇴역차·압류차 등의 거래가라 일반 중고차 소매 시세와 다릅니다.
+- 확인은 이 맥 한 대에서 한 번입니다. Windows·Linux, Claude Desktop은 해 보지 않았습니다.
+
+이 저장소의 파일은 Claude Code와 함께 작성했습니다.

@@ -1,0 +1,31 @@
+{
+  "name": "nopgae-plugins",
+  "description": "직접 만든 Claude Code 스킬과 MCP 서버 모음: 온비드 차량 공매 시세, 스타벅스 주차 찾기",
+  "owner": { "name": "nopgae", "url": "https://github.com/nopgae" },
+  "plugins": [
+    {
+      "name": "onbid-auction",
+      "description": "온비드(공공기관 차량 공매) 입찰 돕기: 진행 중 공매 찾기, 낙찰가 추정과 검증 숫자, 회차별 낙찰 비율, 비슷한 차 사례, 프로젝트 문서 근거 검색(MCP 도구 6개 + Skill)",
+      "category": "data",
+      "keywords": ["mcp", "skill", "korea", "auction", "used-car"],
+      "homepage": "https://github.com/nopgae/used-car-compare",
+      "source": { "source": "github", "repo": "nopgae/used-car-compare", "sha": "c78162395ecf35a8fc1c64e5bbbdee39ccf31dfe" },
+      "strict": false,
+      "mcpServers": {
+        "onbid-car-auction": { "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/server.ts"] }
+      }
+    },
+    {
+      "name": "starbucks-parking",
+      "description": "한국 스타벅스 매장의 주차 가능 여부·무료 시간·조건 찾기(Skill + find_parking MCP 도구, 공식 매장 안내 기반 데이터)",
+      "category": "productivity",
+      "keywords": ["mcp", "skill", "korea", "parking", "starbucks"],
+      "homepage": "https://github.com/nopgae/starbucks-parking-finder",
+      "source": { "source": "github", "repo": "nopgae/starbucks-parking-finder", "sha": "ed6a6626b0fd08fb8ad09cd5df44c8573be3673a" },
+      "strict": false,
+      "mcpServers": {
+        "starbucks-parking": { "command": "uv", "args": ["run", "${CLAUDE_PLUGIN_ROOT}/mcp/server.py"] }
+      }
+    }
+  ]
+}
