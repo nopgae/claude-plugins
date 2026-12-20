@@ -21,7 +21,7 @@
       "category": "productivity",
       "keywords": ["mcp", "skill", "korea", "parking", "starbucks"],
       "homepage": "https://github.com/nopgae/starbucks-parking-finder",
-      "source": { "source": "github", "repo": "nopgae/starbucks-parking-finder", "sha": "e39537120e4ad38b4546741f14fb120b5fbd642a" },
+      "source": { "source": "github", "repo": "nopgae/starbucks-parking-finder", "sha": "91b0899ea025faf10f51104edd081ae132077b3b" },
       "strict": false,
       "mcpServers": {
         "starbucks-parking": { "command": "uv", "args": ["run", "${CLAUDE_PLUGIN_ROOT}/mcp/server.py"] }
