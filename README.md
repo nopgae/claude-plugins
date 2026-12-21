@@ -11,7 +11,7 @@ claude plugin install onbid-auction@nopgae-plugins        # 또는 starbucks-par
 
 | 플러그인 | 하는 일 | 들어 있는 것 | 필요한 것 | 원본 |
 |---|---|---|---|---|
-| `onbid-auction` | 공공기관 차량 공매(온비드): 진행 중 공매 찾기, 예상 낙찰가와 그 검증 숫자, 몇 회차에 팔리나, 비슷한 차 낙찰 사례, 방법·한계를 저장소 문서에서 원문 인용 | Skill 1개, MCP 도구 6개 (`search_auctions` `estimate_price` `sale_timing` `similar_cars` `search_docs` `verify_quote`) | Node 24 이상, 인터넷(진행 중 공매 목록은 배포된 사이트의 JSON을 받아 옴) | [used-car-compare](https://github.com/nopgae/used-car-compare) · [도구 설명](https://github.com/nopgae/used-car-compare/blob/main/docs/MCP.md) |
+| `onbid-auction` | 공공기관 차량 공매(온비드): 진행 중 공매 찾기, 예상 낙찰가와 그 검증 숫자, 몇 회차에 팔리나, 비슷한 차 낙찰 사례, 방법·한계를 저장소 문서에서 원문 인용 | Skill 1개, MCP 도구 7개 (`search_auctions` `estimate_price` `sale_timing` `similar_cars` `search_docs` `verify_quote` `query_ontology`) | Node 24 이상, 인터넷(진행 중 공매 목록은 배포된 사이트의 JSON을 받아 옴) | [used-car-compare](https://github.com/nopgae/used-car-compare) · [도구 설명](https://github.com/nopgae/used-car-compare/blob/main/docs/MCP.md) |
 | `starbucks-parking` | 한국 스타벅스 매장의 주차 가능 여부·무료 시간·조건을 장소 이름으로 찾기 | Skill 1개, MCP 도구 1개 (`find_parking`) | [uv](https://docs.astral.sh/uv/) (처음 실행 때 Python 3.10 이상과 `mcp` 패키지를 받음) | [starbucks-parking-finder](https://github.com/nopgae/starbucks-parking-finder) |
 
 플러그인 파일은 원본 저장소에 그대로 있고, 이 저장소는 [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) 하나로 두 저장소의 **고정한 커밋**을 가리킵니다. 원본 저장소에 플러그인 전용 파일을 따로 두지 않았기 때문에(`strict: false`), Skill은 원본의 `skills/<이름>/SKILL.md`에서 자동으로 잡히고 MCP 서버 실행 명령은 marketplace.json 안에 적었습니다.
@@ -31,7 +31,7 @@ claude plugin marketplace remove nopgae-plugins   # 이 마켓플레이스의 �
 
 1. `claude plugin validate --strict .` 통과.
 2. 빈 폴더에서 `claude plugin marketplace add <이 저장소 폴더> --scope local` → `claude plugin install onbid-auction@nopgae-plugins --scope local`, `starbucks-parking@…`도 같은 방법 → 둘 다 설치·켜짐. `onbid-auction`은 설치할 때 Claude Code가 원본의 `package-lock.json`으로 의존성을 자동 설치함.
-3. 그 폴더에서 `claude -p`를 한 번 실행해 세션 시작 정보를 확인: MCP 서버 2개 `connected`, 도구 7개(위 표)와 Skill 2개가 목록에 있음.
+3. 그 폴더에서 `claude -p`를 한 번 실행해 세션 시작 정보를 확인: MCP 서버 2개 `connected`, 도구 8개(위 표: 공매 7·주차 1)와 Skill 2개가 목록에 있음.
 4. 설치된 복사본의 서버를 MCP 클라이언트로 직접 띄워 `estimate_price`(쏘나타 2019년식 12만km), `search_docs`, `find_parking`(공덕, 무료) 호출 → 결과가 옴.
 5. `claude plugin uninstall`과 `claude plugin marketplace remove`로 지움 → 목록과 설정에서 빠짐.
 
