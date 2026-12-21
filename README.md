@@ -37,7 +37,19 @@ claude plugin marketplace remove nopgae-plugins   # 이 마켓플레이스의 �
 
 공개 뒤 같은 날 GitHub에서 바로 추가(`claude plugin marketplace add nopgae/claude-plugins`, 위 설치 줄)도 빈 폴더에서 같은 순서로 해 봤고, 설치 2개, 서버 2개 `connected`, 도구 7개, Skill 2개가 똑같이 나왔습니다. Claude Code 안의 `/plugin` 메뉴로 설치하는 방법은 해 보지 않았습니다.
 
-같은 날 오후 `onbid-auction`을 used-car-compare `db9c71b`로 올렸고(온톨로지 조회 도구 `query_ontology`가 더해져 공매 도구 7개), 다시 `2dbf610`으로 올렸습니다(수입차 이름이 국산 모델 계열로 잘못 묶이던 규칙 수정, 그런 차의 처음 예측은 무효 표시). 이 버전은 `node scripts/check.mjs`만 통과했고, 빈 폴더 설치와 `claude -p` 확인은 아직 다시 하지 않았습니다.
+같은 날 오후 `onbid-auction`을 used-car-compare `db9c71b`로 올렸고(온톨로지 조회 도구 `query_ontology`가 더해져 공매 도구 7개), 다시 `2dbf610`으로 올렸습니다(수입차 이름이 국산 모델 계열로 잘못 묶이던 규칙 수정, 그런 차의 처음 예측은 무효 표시).
+
+2026-12-22에 이 `2dbf610` 고정본을 같은 Claude Code 2.1.353에서 다시 확인했습니다.
+
+1. 빈 폴더에서 GitHub로 바로 추가(`claude plugin marketplace add nopgae/claude-plugins --scope local`) → 두 플러그인을 `--scope local`로 설치 → 둘 다 켜짐(`onbid-auction` 버전 `2dbf61067f81`).
+2. 그 폴더에서 `claude -p`를 한 번 실행: MCP 서버 2개 `connected`, 도구 8개(공매 7·주차 1), Skill 2개.
+3. 설치된 복사본의 공매 서버를 MCP 클라이언트로 직접 띄움: 도구 7개.
+   - `search_auctions`('콰트로포르테'): 1대, 모델 계열 없음, `estimate: null`과 무효 이유(`estimateVoid`)를 돌려줌.
+   - `query_ontology`: 그 물건 하나(관계 rounds·modelGroup·propertyType·cluster)와 rounds 관계(8회차, 회차마다 같은 무효 표시)를 가져옴.
+   - 다른 차를 찾은 `search_auctions` 결과에는 추정값이 그대로 있음.
+4. `claude plugin uninstall`과 `claude plugin marketplace remove`로 지움 → 목록과 설정에서 빠짐. 설치본 파일(`~/.claude/plugins/cache/nopgae-plugins`, 약 440MB)은 지운 직후에도 남아 있었습니다.
+
+`starbucks-parking`은 이번에 연결과 도구 목록만 봤고 `find_parking`은 다시 부르지 않았습니다.
 
 검사 스크립트 `node scripts/check.mjs`는 marketplace.json 규칙(kebab-case 이름, 중복, 커밋 sha 고정)과, 고정한 커밋에 MCP 서버 파일과 `skills/<이름>/SKILL.md`가 실제로 있는지(GitHub에서 받아 확인)를 보고, `claude`가 있으면 `claude plugin validate --strict`도 돌립니다. 키나 로그인은 필요 없습니다.
 
@@ -46,7 +58,7 @@ claude plugin marketplace remove nopgae-plugins   # 이 마켓플레이스의 �
 - 커밋을 고정했기 때문에 원본 저장소가 바뀌어도 자동으로 따라가지 않습니다. 새 버전을 내려면 marketplace.json의 `sha`를 바꾸고 `node scripts/check.mjs`를 돌립니다. (`onbid-auction`의 낙찰가 데이터 자체는 배포된 사이트에서 받으므로 매일 바뀜. 검증 숫자와 문서는 고정한 커밋 기준.)
 - `onbid-auction`은 웹앱 저장소 전체를 받고 웹앱 의존성까지 설치해서 설치 크기가 큽니다(이번 확인에서 약 430MB, 대부분 `node_modules`). MCP 서버만 따로 패키지로 떼면 줄일 수 있습니다.
 - `starbucks-parking`의 매장 데이터는 2026-11-06 수집 기준이라 바뀌었을 수 있습니다. 공매 낙찰가는 관용 퇴역차·압류차 등의 거래가라 일반 중고차 소매 시세와 다릅니다.
-- 확인은 이 맥 한 대에서 한 번입니다. Windows·Linux, Claude Desktop은 해 보지 않았습니다.
+- 확인은 이 맥 한 대에서만 했습니다(2026-12-21·22). Windows·Linux, Claude Desktop은 해 보지 않았습니다.
 
 ## 라이선스
 

@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "onbid-auction",
-      "description": "온비드(공공기관 차량 공매) 입찰 돕기: 진행 중 공매 찾기, 낙찰가 추정과 검증 숫자, 회차별 낙찰 비율, 비슷한 차 사례, 프로젝트 문서 근거 검색(MCP 도구 6개 + Skill)",
+      "description": "온비드(공공기관 차량 공매) 입찰 돕기: 진행 중 공매 찾기, 낙찰가 추정과 검증 숫자, 회차별 낙찰 비율, 비슷한 차 사례, 프로젝트 문서 근거 검색(MCP 도구 7개 + Skill)",
       "category": "data",
       "keywords": ["mcp", "skill", "korea", "auction", "used-car"],
       "homepage": "https://github.com/nopgae/used-car-compare",
