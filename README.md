@@ -37,7 +37,7 @@ claude plugin marketplace remove nopgae-plugins   # 이 마켓플레이스의 �
 
 공개 뒤 같은 날 GitHub에서 바로 추가(`claude plugin marketplace add nopgae/claude-plugins`, 위 설치 줄)도 빈 폴더에서 같은 순서로 해 봤고, 설치 2개, 서버 2개 `connected`, 도구 7개, Skill 2개가 똑같이 나왔습니다. Claude Code 안의 `/plugin` 메뉴로 설치하는 방법은 해 보지 않았습니다.
 
-같은 날 오후 `onbid-auction`을 used-car-compare `db9c71b`로 올렸습니다(온톨로지 조회 도구 `query_ontology`가 더해져 공매 도구 7개). 이 버전은 `node scripts/check.mjs`만 통과했고, 빈 폴더 설치와 `claude -p` 확인은 아직 다시 하지 않았습니다.
+같은 날 오후 `onbid-auction`을 used-car-compare `db9c71b`로 올렸고(온톨로지 조회 도구 `query_ontology`가 더해져 공매 도구 7개), 다시 `2dbf610`으로 올렸습니다(수입차 이름이 국산 모델 계열로 잘못 묶이던 규칙 수정, 그런 차의 처음 예측은 무효 표시). 이 버전은 `node scripts/check.mjs`만 통과했고, 빈 폴더 설치와 `claude -p` 확인은 아직 다시 하지 않았습니다.
 
 검사 스크립트 `node scripts/check.mjs`는 marketplace.json 규칙(kebab-case 이름, 중복, 커밋 sha 고정)과, 고정한 커밋에 MCP 서버 파일과 `skills/<이름>/SKILL.md`가 실제로 있는지(GitHub에서 받아 확인)를 보고, `claude`가 있으면 `claude plugin validate --strict`도 돌립니다. 키나 로그인은 필요 없습니다.
 
