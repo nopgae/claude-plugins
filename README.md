@@ -51,4 +51,6 @@ claude plugin marketplace remove nopgae-plugins   # 이 마켓플레이스의 �
 - 이 저장소: MIT ([LICENSE](LICENSE)). 플러그인 코드는 각 원본 저장소의 라이선스를 따릅니다(둘 다 MIT).
 - 데이터는 코드 라이선스에 들지 않습니다. 공매 데이터는 공공데이터포털의 온비드(한국자산관리공사) 공매 정보, 매장 데이터는 스타벅스 코리아 매장 찾기에서 모은 것이라 이용 조건은 각 출처를 따릅니다.
 
+무엇을 왜 그렇게 정했는지(설계 결정 기록, ADR): [docs/adr/](docs/adr/README.md)
+
 이 저장소의 파일은 Claude Code와 함께 작성했습니다.
