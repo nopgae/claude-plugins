@@ -9,7 +9,7 @@
       "category": "data",
       "keywords": ["mcp", "skill", "korea", "auction", "used-car"],
       "homepage": "https://github.com/nopgae/used-car-compare",
-      "source": { "source": "github", "repo": "nopgae/used-car-compare", "sha": "2dbf61067f8176ea846f12978da5d780f2f053ec" },
+      "source": { "source": "github", "repo": "nopgae/used-car-compare", "sha": "7abe5c6bde072c0781071764c0dbc2aa732a44f4" },
       "strict": false,
       "mcpServers": {
         "onbid-car-auction": { "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/server.ts"] }
@@ -21,7 +21,7 @@
       "category": "productivity",
       "keywords": ["mcp", "skill", "korea", "parking", "starbucks"],
       "homepage": "https://github.com/nopgae/starbucks-parking-finder",
-      "source": { "source": "github", "repo": "nopgae/starbucks-parking-finder", "sha": "91b0899ea025faf10f51104edd081ae132077b3b" },
+      "source": { "source": "github", "repo": "nopgae/starbucks-parking-finder", "sha": "6fce9ad169c1ff6374e02a02a24eda81ff7b3d28" },
       "strict": false,
       "mcpServers": {
         "starbucks-parking": { "command": "uv", "args": ["run", "${CLAUDE_PLUGIN_ROOT}/mcp/server.py"] }

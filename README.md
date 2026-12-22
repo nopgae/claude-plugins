@@ -51,6 +51,8 @@ claude plugin marketplace remove nopgae-plugins   # 이 마켓플레이스의 �
 
 `starbucks-parking`은 이번에 연결과 도구 목록만 봤고 `find_parking`은 다시 부르지 않았습니다.
 
+같은 날 `onbid-auction`을 `7abe5c6`(필요한 도구에서만 낙찰 전체를 읽어 응답이 빨라짐), `starbucks-parking`을 `6fce9ad`("공덕역", "서울 강남구" 같은 말로도 찾음)로 올렸습니다. 두 커밋의 서버를 MCP 클라이언트로 직접 띄워 `estimate_price`와 `find_parking`(공덕역)이 답하는 것까지 봤고, 플러그인으로 다시 설치해 보지는 않았습니다.
+
 검사 스크립트 `node scripts/check.mjs`는 marketplace.json 규칙(kebab-case 이름, 중복, 커밋 sha 고정)과, 고정한 커밋에 MCP 서버 파일과 `skills/<이름>/SKILL.md`가 실제로 있는지(GitHub에서 받아 확인), 이 README와 설명에 적은 MCP 도구가 그 커밋에 등록된 도구와 같은지를 보고, `claude`가 있으면 `claude plugin validate --strict`도 돌립니다. 키나 로그인은 필요 없습니다.
 
 ## 한계
